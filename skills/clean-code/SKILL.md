@@ -28,6 +28,8 @@ Use this skill by default for code writing, maintenance, review, and refactoring
 - **Control flow**: Use guard clauses to exit early and keep the happy path unnested. Decompose complex conditionals and prefer idiomatic data pipelines over manual loop index manipulation.
 - **State & Side Effects**: Separate queries from modifiers (Command-Query Separation). Make side effects explicit and manage resource lifecycles cleanly (context managers, `defer`, RAII, timeouts).
 - **Errors & Nulls**: Handle errors idiomatically. Never silently replace meaningful nullable or error states with empty defaults that mask failure.
+- **Trust boundaries**: Validate and bound untrusted inputs (paths, archives, queries, URLs, rendered markup) before use; never interpolate untrusted data into commands, queries, or HTML.
+- **Concurrency & atomicity**: Avoid non-atomic check-then-act on shared state or files; protect concurrent access to shared mutable state.
 - **Comments & Constants**: Keep comments that explain *why* (constraints, non-obvious rationale); remove comments that merely restate code. Name constants for domain meaning, not for obvious local literals.
 - **Testing**: Cover non-trivial logic and edge cases with focused tests. Verify against existing test suites and never delete or weaken assertions merely to pass.
 
