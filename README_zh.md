@@ -4,6 +4,8 @@
 
 可复用的跨 AI 智能体技能目录。每个技能均包含一份标准的规范文件（`SKILL.md`），可一键安装到各支持的 AI 编程助手及智能体的原生技能目录中。
 
+**镜像仓库**：[GitHub](https://github.com/codepromax-cn/skills) · [Gitee](https://gitee.com/codepromax-cn/skills)
+
 ## 技能目录 (Skills)
 
 ### 代码质量与工程实践 (Code Quality & Engineering)

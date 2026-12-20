@@ -4,6 +4,8 @@
 
 跨 AI 编程助手的通用技能，应用 Clean Code 核心工程原则与 Martin Fowler 重构模式指导代码编写、Pull Request 审查及系统性重构。
 
+**仓库地址**：[GitHub](https://github.com/codepromax-cn/skills) · [Gitee](https://gitee.com/codepromax-cn/skills)
+
 ## 一键安装
 
 使用 [Skills CLI](https://github.com/vercel-labs/skills) 将此技能安装到您的 AI 助手配置中：

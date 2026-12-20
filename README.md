@@ -4,6 +4,8 @@
 
 A catalog of reusable, cross-agent skills. Each skill has one canonical `SKILL.md` and can be installed into the native skill directory for a supported coding agent.
 
+**Mirrors**: [GitHub](https://github.com/codepromax-cn/skills) · [Gitee](https://gitee.com/codepromax-cn/skills)
+
 ## Skills
 
 ### Code Quality & Engineering

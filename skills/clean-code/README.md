@@ -4,6 +4,8 @@
 
 A portable AI agent skill that applies Clean Code engineering principles and Martin Fowler's refactoring patterns to guide code writing, pull request reviews, and systematic refactoring.
 
+**Repository**: [GitHub](https://github.com/codepromax-cn/skills) · [Gitee](https://gitee.com/codepromax-cn/skills)
+
 ## Install
 
 Install this skill into your coding agent using the [Skills CLI](https://github.com/vercel-labs/skills):
