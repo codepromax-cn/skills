@@ -39,4 +39,4 @@ For the complete system prompt and behavioral guidelines loaded by AI coding ass
 
 ## License
 
-[MIT License](LICENSE)
+[MIT License](LICENSE.md)

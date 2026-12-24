@@ -8,7 +8,7 @@
 
 | 原始板书照片（处理前） | 打印版效果（处理后） |
 | :---: | :---: |
-| ![原始黑板照片](assets/example-input.jpg) | ![可打印处理效果](assets/example-output.jpg) |
+| ![原始黑板照片](https://raw.githubusercontent.com/codepromax-cn/skills/main/skills/blackboard-to-printable/assets/example-input.jpg) | ![可打印处理效果](https://raw.githubusercontent.com/codepromax-cn/skills/main/skills/blackboard-to-printable/assets/example-output.jpg) |
 
 ## 一键安装
 
@@ -81,4 +81,4 @@ PNG 内嵌 300 DPI 分辨率信息，且长边被限制在 2500 像素——正�
 
 ## 开源协议
 
-[MIT License](LICENSE)
+[MIT License](LICENSE.md)

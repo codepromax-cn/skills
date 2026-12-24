@@ -8,7 +8,7 @@ Convert classroom blackboard, greenboard, or whiteboard photos into clean, black
 
 | Original Photo (Before) | Printable Output (After) |
 | :---: | :---: |
-| ![Original Blackboard Photo](assets/example-input.jpg) | ![Clean Printable Output](assets/example-output.jpg) |
+| ![Original Blackboard Photo](https://raw.githubusercontent.com/codepromax-cn/skills/main/skills/blackboard-to-printable/assets/example-input.jpg) | ![Clean Printable Output](https://raw.githubusercontent.com/codepromax-cn/skills/main/skills/blackboard-to-printable/assets/example-output.jpg) |
 
 ## Install
 
@@ -81,4 +81,4 @@ For the complete agent prompt loaded by AI coding assistants, see [`SKILL.md`](S
 
 ## License
 
-[MIT License](LICENSE)
+[MIT License](LICENSE.md)

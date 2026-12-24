@@ -44,4 +44,4 @@ AI 助手将自动加载本技能的规范并输出高质量的 Word 练习卷�
 
 ## 开源协议
 
-[MIT License](LICENSE)
+[MIT License](LICENSE.md)

@@ -44,4 +44,4 @@ For the complete native Chinese agent prompt, see [`SKILL.md`](SKILL.md).
 
 ## License
 
-[MIT License](LICENSE)
+[MIT License](LICENSE.md)

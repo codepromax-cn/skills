@@ -32,14 +32,14 @@ def read_frontmatter(skill_file: Path) -> dict[str, object]:
 def validate_skill(skill_dir: Path, root_license: bytes) -> list[str]:
     errors: list[str] = []
     skill_file = skill_dir / "SKILL.md"
-    license_file = skill_dir / "LICENSE"
+    license_file = skill_dir / "LICENSE.md"
 
     if not skill_file.is_file():
         return [f"{skill_dir.relative_to(ROOT)}: missing SKILL.md"]
     if not license_file.is_file():
-        errors.append(f"{skill_dir.relative_to(ROOT)}: missing per-skill LICENSE")
+        errors.append(f"{skill_dir.relative_to(ROOT)}: missing per-skill LICENSE.md")
     elif license_file.read_bytes() != root_license:
-        errors.append(f"{skill_dir.relative_to(ROOT)}: LICENSE differs from the repository license")
+        errors.append(f"{skill_dir.relative_to(ROOT)}: LICENSE.md differs from the repository license")
 
     try:
         metadata = read_frontmatter(skill_file)

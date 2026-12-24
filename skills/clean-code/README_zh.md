@@ -39,4 +39,4 @@ npx skills add codepromax-cn/skills --skill clean-code -a claude-code
 
 ## 开源协议
 
-[MIT License](LICENSE)
+[MIT License](LICENSE.md)

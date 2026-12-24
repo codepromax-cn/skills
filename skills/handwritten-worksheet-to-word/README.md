@@ -44,4 +44,4 @@ For the complete agent prompt loaded by AI assistants, see [`SKILL.md`](SKILL.md
 
 ## License
 
-[MIT License](LICENSE)
+[MIT License](LICENSE.md)

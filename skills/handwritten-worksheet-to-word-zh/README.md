@@ -44,4 +44,4 @@ AI 助手将自动加载本技能的规范，使用 `python-docx` 生成高质�
 
 ## 开源协议
 
-[MIT License](LICENSE)
+[MIT License](LICENSE.md)
