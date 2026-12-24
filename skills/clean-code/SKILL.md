@@ -1,6 +1,11 @@
 ---
 name: clean-code
+slug: clean-code-principles
+displayName: Clean Code Principles
+version: 1.0.0
 description: "Use when writing code, implementing features, reviewing code, refactoring, or improving readability and maintainability. Apply practical Clean Code principles and Martin Fowler's refactoring techniques to write, review, and safely evolve code."
+summary: "Practical Clean Code and refactoring guidance for coding agents: intention-revealing names, cohesive functions, guard clauses, test-verified micro-steps, and Fowler's refactoring moves."
+homepage: https://github.com/codepromax-cn/skills/tree/main/skills/clean-code
 license: MIT
 category: engineering
 tags:
