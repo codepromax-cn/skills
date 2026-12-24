@@ -40,7 +40,7 @@ Convert photos of classroom blackboards, greenboards, or whiteboards into high-c
 4. **Adaptive Otsu Thresholding**: Calculates global separation threshold using Otsu's method and applies a configurable offset (default `+15`) to suppress faint ghosting and chalk haze.
 5. **Morphological Noise Cleaning**: Applies morphological opening ($3\times 3$ erode then dilate) to strip isolated dust particles, chalk powder specks, and minor reflections while retaining fine stroke connections.
 6. **Projection Skew Correction**: Evaluates row-sum projection profile variance across small rotation angles ($[-5.0^\circ, +5.0^\circ]$ at $0.2^\circ$ steps) to detect horizontal text baseline alignment and rotate the image straight.
-7. **Print-Ready PNG**: Inverts the binary mask to generate crisp black strokes on a clean white page, and writes the image with 300 DPI metadata so print applications lay it out at full A4 size instead of scaling it up from a thumbnail. A 300 DPI A4 PDF is available on request with `--pdf`.
+7. **Print-Ready PNG**: Inverts the binary mask to generate crisp black strokes on a clean white page, and writes the image with 300 DPI metadata. Because the long side is capped at 2500 px — exactly A4 width at 300 DPI — a typical phone photo prints at full A4 width without upscaling; lower-resolution sources are scaled up by the print dialog. A 300 DPI A4 PDF is available on request with `--pdf`.
 
 ## Quick start
 
@@ -73,7 +73,7 @@ python3 scripts/blackboard_to_printable.py photo.jpg --pdf --orientation portrai
 
 ### Printing
 
-The PNG carries 300 DPI metadata, so any print dialog (macOS Preview, Windows Photos, phone print apps) lays it out on a full A4 page at native resolution. Print in **black-and-white / grayscale** for the lowest ink use—the background is already pure white, so no dark board area is being fed to the printer.
+The PNG carries 300 DPI metadata, and the long side is capped at 2500 px — which is exactly A4 width at 300 DPI. A typical phone photo therefore prints at full A4 width at native resolution; a low-resolution source will be scaled up by the print dialog. Print in **black-and-white / grayscale** for the lowest ink use—the background is already pure white, so no dark board area is being fed to the printer.
 
 ### Python API
 

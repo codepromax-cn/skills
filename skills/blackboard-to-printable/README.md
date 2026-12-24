@@ -51,7 +51,7 @@ python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard
 python3 scripts/blackboard_to_printable.py photo.jpg --pdf --orientation portrait
 ```
 
-The PNG carries 300 DPI metadata, so any print dialog lays it out on a full A4 page at native resolution. Print in black-and-white for the lowest ink use—the background is already pure white.
+The PNG carries 300 DPI metadata, and the long side is capped at 2500 px — exactly A4 width at 300 DPI. A typical phone photo prints at full A4 width at native resolution; a low-resolution source gets scaled up by the print dialog. Print in black-and-white for the lowest ink use—the background is already pure white.
 
 ### 3. CLI Options Reference
 
@@ -73,7 +73,7 @@ The PNG carries 300 DPI metadata, so any print dialog lays it out on a full A4 p
 3. **Adaptive Otsu Thresholding**: Pure NumPy Otsu global thresholding with tuneable sensitivity offset.
 4. **Morphological Opening**: $3\times 3$ erode-dilate filter eliminates chalk powder dust and specular noise specks.
 5. **Projection Deskewing**: Row projection variance search rotates tilted writing horizontal.
-6. **Print-Ready PNG Export**: Crisp black strokes on a pure white page, written with 300 DPI metadata so it prints at full A4 size.
+6. **Print-Ready PNG Export**: Crisp black strokes on a pure white page, written with 300 DPI metadata so a full-size photo prints at A4 width.
 
 ## Agent Instructions
 
