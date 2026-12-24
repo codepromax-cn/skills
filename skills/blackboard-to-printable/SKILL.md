@@ -1,6 +1,11 @@
 ---
 name: blackboard-to-printable
+slug: blackboard-to-printable
+displayName: Blackboard to Printable
+version: 1.0.0
 description: "Turn classroom blackboard, greenboard, or whiteboard photos into clean, black-on-white printable PNG images at 300 DPI. Preserves original handwriting, diagrams, and layout without OCR errors or hallucinations. Applies Gaussian flat-field illumination correction, adaptive Otsu thresholding, speckle noise reduction, and projection-based deskew."
+summary: "Turn blackboard and whiteboard photos into clean, black-on-white printable PNGs at 300 DPI — no OCR, no hallucinated handwriting."
+homepage: https://github.com/codepromax-cn/skills/tree/main/skills/blackboard-to-printable
 license: MIT
 category: document-processing
 tags:
