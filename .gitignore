@@ -10,3 +10,6 @@ venv/
 
 # macOS
 .DS_Store
+
+# Local promo assets (Xiaohongshu images, generated PDFs) — not part of the skills
+promo/
