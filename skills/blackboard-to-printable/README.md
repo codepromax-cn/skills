@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README_zh.md)
 
-Convert classroom blackboard, greenboard, or whiteboard photos into clean, black-on-white printable PNG and 300 DPI A4 PDF files. Preserves original handwriting, mathematical formulas, and sketches without OCR hallucinations or distorted layouts.
+Convert classroom blackboard, greenboard, or whiteboard photos into clean, black-on-white printable PNG images at 300 DPI. Preserves original handwriting, mathematical formulas, and sketches without OCR hallucinations or distorted layouts.
 
 ## Example
 
@@ -38,15 +38,20 @@ pip install -r requirements.txt
 ### 2. Run the Converter
 
 ```sh
-# Basic usage (auto-detects board type, generates PNG and 300 DPI A4 PDF)
+# Basic usage (auto-detects board type, generates a 300 DPI printable PNG)
 python3 scripts/blackboard_to_printable.py lecture.jpg --out-dir ./output
 
 # Custom output base name and threshold tuning for faint chalk
 python3 scripts/blackboard_to_printable.py photo.jpg --name math_lecture_01 --thresh-offset 5
 
-# Force whiteboard mode and portrait A4 layout
-python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard --orientation portrait
+# Force whiteboard mode
+python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard
+
+# Additionally export a 300 DPI A4 PDF next to the PNG
+python3 scripts/blackboard_to_printable.py photo.jpg --pdf --orientation portrait
 ```
+
+The PNG carries 300 DPI metadata, so any print dialog lays it out on a full A4 page at native resolution. Print in black-and-white for the lowest ink use—the background is already pure white.
 
 ### 3. CLI Options Reference
 
@@ -57,9 +62,9 @@ python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard --or
 | `--name` | `None` | Base filename stem for outputs (defaults to input filename stem). |
 | `--mode` | `auto` | Board classification: `auto` (auto-detects background tone), `blackboard`, or `whiteboard`. |
 | `--thresh-offset`| `15` | Threshold adjustment (+ lowers sensitivity, - increases sensitivity for faint chalk). |
-| `--orientation` | `auto` | PDF page orientation: `auto` (matches image aspect ratio), `landscape`, or `portrait`. |
+| `--orientation` | `auto` | A4 PDF page orientation (only used with `--pdf`): `auto` (matches image aspect ratio), `landscape`, or `portrait`. |
 | `--no-deskew` | `False` | Skip automatic horizontal line tilt straightening. |
-| `--no-pdf` | `False` | Output only the PNG image, omitting PDF generation. |
+| `--pdf` | `False` | Additionally write a 300 DPI A4 PDF next to the PNG. |
 
 ## Core Processing Pipeline
 
@@ -68,7 +73,7 @@ python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard --or
 3. **Adaptive Otsu Thresholding**: Pure NumPy Otsu global thresholding with tuneable sensitivity offset.
 4. **Morphological Opening**: $3\times 3$ erode-dilate filter eliminates chalk powder dust and specular noise specks.
 5. **Projection Deskewing**: Row projection variance search rotates tilted writing horizontal.
-6. **Print-Ready A4 Export**: Centered 300 DPI layout with balanced margins.
+6. **Print-Ready PNG Export**: Crisp black strokes on a pure white page, written with 300 DPI metadata so it prints at full A4 size.
 
 ## Agent Instructions
 

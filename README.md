@@ -18,7 +18,7 @@ A catalog of reusable, cross-agent skills. Each skill has one canonical `SKILL.m
 
 | Skill | Language | What it does |
 | :--- | :---: | :--- |
-| [blackboard-to-printable](skills/blackboard-to-printable/SKILL.md) | En | Turns blackboard and whiteboard photos into clean, black-on-white printable PNG and PDF files without OCR distortion. |
+| [blackboard-to-printable](skills/blackboard-to-printable/SKILL.md) | En | Turns blackboard and whiteboard photos into clean, black-on-white printable PNG images without OCR distortion. |
 | [handwritten-worksheet-to-word](skills/handwritten-worksheet-to-word/SKILL.md) | En | Restores photos of handwritten Chinese practice worksheets into clean, printable, editable Word documents (.docx). |
 | [handwritten-worksheet-to-word-zh](skills/handwritten-worksheet-to-word-zh/SKILL.md) | 中文 | Restores photos of handwritten Chinese practice worksheets into clean, printable, editable Word documents (.docx) (Chinese instructions). |
 

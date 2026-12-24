@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Blackboard and whiteboard photo to black-on-white printable document converter.
+"""Blackboard and whiteboard photo to black-on-white printable image converter.
 
 Turns photos of classroom blackboards, greenboards, or whiteboards into clean,
-black-text-on-white-background printable PNG and A4 PDF files. Preserves original
+black-text-on-white-background printable PNG images. Preserves original
 handwriting, diagrams, formulas, and spatial layout without OCR, transcription,
 or artificial retyping.
+
+The PNG carries 300 DPI metadata, so print applications lay it out on a full
+A4 page at native resolution instead of scaling it up from a thumbnail.
 
 Dependencies:
     Pillow >= 10.0.0
@@ -24,6 +27,10 @@ from typing import Any, Tuple
 
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
+
+# Resolution written into the PNG metadata. A print application then lays the
+# image out at physical A4 size instead of scaling it from a thumbnail.
+PRINT_DPI = 300
 
 
 def load_gray(path: str, max_side: int = 2500) -> Image.Image:
@@ -137,16 +144,16 @@ def convert(
     orientation: str = "auto",
     max_side: int = 2500,
 ) -> dict[str, Any]:
-    """Convert blackboard/whiteboard photo to high-contrast printable files.
+    """Convert blackboard/whiteboard photo to high-contrast printable image.
 
     Args:
         input_path: Path to source image file.
-        out_png: Destination path for output PNG image.
-        out_pdf: Optional destination path for 300 DPI A4 PDF.
+        out_png: Destination path for output PNG image (written with 300 DPI metadata).
+        out_pdf: Optional destination path for a 300 DPI A4 PDF. Only written when requested.
         thresh_offset: Threshold adjustment added to Otsu value (+ lowers sensitivity, - increases).
         deskew: Whether to estimate and correct small skew angles.
         mode: Board type ('auto', 'blackboard', or 'whiteboard').
-        orientation: PDF page orientation ('auto', 'landscape', or 'portrait').
+        orientation: A4 PDF page orientation ('auto', 'landscape', or 'portrait'); PDF only.
         max_side: Maximum dimension for processing downscale (preserves aspect ratio).
 
     Returns:
@@ -169,7 +176,7 @@ def convert(
 
     # Invert binary mask: strokes become black (0), background becomes white (255)
     page = ImageOps.invert(mask)
-    page.save(out_png)
+    page.save(out_png, dpi=(PRINT_DPI, PRINT_DPI))
 
     if out_pdf:
         # Resolve A4 dimensions @ 300 DPI (standard: 3508 x 2480 px landscape, 2480 x 3508 px portrait)
@@ -182,7 +189,7 @@ def convert(
         m = round(min(a4.size) * 0.04)
         fit = ImageOps.contain(page, (a4.width - 2 * m, a4.height - 2 * m), Image.LANCZOS)
         a4.paste(fit, ((a4.width - fit.width) // 2, (a4.height - fit.height) // 2))
-        a4.save(out_pdf, "PDF", resolution=300.0)
+        a4.save(out_pdf, "PDF", resolution=float(PRINT_DPI))
 
     return {
         "angle": angle,
@@ -219,7 +226,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--orientation",
         choices=["auto", "landscape", "portrait"],
         default="auto",
-        help="PDF page orientation: 'auto' matches image aspect ratio, or force 'landscape'/'portrait'",
+        help="A4 PDF page orientation (only used with --pdf): 'auto' matches image aspect ratio, or force 'landscape'/'portrait'",
     )
     ap.add_argument(
         "--max-side",
@@ -228,7 +235,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Longest dimension cap in pixels for processing (default: 2500)",
     )
     ap.add_argument("--no-deskew", action="store_true", help="Skip automatic tilt straightening")
-    ap.add_argument("--no-pdf", action="store_true", help="Output only PNG image, omit PDF")
+    ap.add_argument(
+        "--pdf",
+        action="store_true",
+        help="Also write a 300 DPI A4 PDF next to the PNG (default: PNG only)",
+    )
     return ap
 
 
@@ -244,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
     base = args.name or os.path.splitext(os.path.basename(args.input))[0]
     os.makedirs(args.out_dir, exist_ok=True)
     out_png = os.path.join(args.out_dir, f"{base}-printable.png")
-    out_pdf = None if args.no_pdf else os.path.join(args.out_dir, f"{base}-printable.pdf")
+    out_pdf = os.path.join(args.out_dir, f"{base}-printable.pdf") if args.pdf else None
 
     try:
         result = convert(
@@ -264,9 +275,9 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Mode: {result['mode']} | Threshold: {result['threshold']} | Deskew angle: {result['angle']:.1f}°"
     )
-    print(f"PNG: {result['out_png']} ({result['width']}x{result['height']})")
+    print(f"PNG: {result['out_png']} ({result['width']}x{result['height']} @ {PRINT_DPI} DPI)")
     if result["out_pdf"]:
-        print(f"PDF: {result['out_pdf']} (A4 @ 300 DPI)")
+        print(f"PDF: {result['out_pdf']} (A4 @ {PRINT_DPI} DPI)")
 
     return 0
 

@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README_zh.md)
 
-将拍摄的课堂黑板、绿板或白板照片，转化为清晰高对比度、黑字白底的可打印 PNG 以及 300 DPI A4 PDF 文档。原汁原味保留板书手写字迹、数学公式与手绘草图，无 OCR 乱码或模型排版幻觉。
+将拍摄的课堂黑板、绿板或白板照片，转化为清晰高对比度、黑字白底的 300 DPI 可打印 PNG 图片。原汁原味保留板书手写字迹、数学公式与手绘草图，无 OCR 乱码或模型排版幻觉。
 
 ## 效果对比示例 (Example)
 
@@ -38,15 +38,20 @@ pip install -r requirements.txt
 ### 2. 执行转换
 
 ```sh
-# 基础用法（自动检测黑板/白板，输出 PNG 与 300 DPI A4 PDF）
+# 基础用法（自动检测黑板/白板，输出 300 DPI 可打印 PNG）
 python3 scripts/blackboard_to_printable.py lecture.jpg --out-dir ./output
 
 # 自定义输出文件前缀，针对浅色粉笔调低阈值偏移
 python3 scripts/blackboard_to_printable.py photo.jpg --name math_lecture_01 --thresh-offset 5
 
-# 强制白板模式与 A4 竖版排版
-python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard --orientation portrait
+# 强制白板模式
+python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard
+
+# 如需再导出一份 300 DPI A4 PDF
+python3 scripts/blackboard_to_printable.py photo.jpg --pdf --orientation portrait
 ```
+
+PNG 内嵌 300 DPI 分辨率信息，在任意打印对话框里都会按整页 A4 原尺寸输出，不会被当作小图拉伸。选择**黑白/灰度**打印即可最省墨——背景已经是纯白，不会把整块黑板底色喂给打印机。
 
 ### 3. CLI 参数速查
 
@@ -57,9 +62,9 @@ python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard --or
 | `--name` | `None` | 输出文件名前缀（默认使用输入照片文件名）。 |
 | `--mode` | `auto` | 试卷/板面类型：`auto`（根据背景亮度自动判断）、`blackboard`（黑板粉笔）或 `whiteboard`（白板马克笔）。 |
 | `--thresh-offset`| `15` | 大津法阈值偏移量（增大抑制背景杂质，减小捕捉浅色微弱粉笔字）。 |
-| `--orientation` | `auto` | A4 PDF 页面方向：`auto`（匹配图片宽高比）、`landscape`（横版）或 `portrait`（竖版）。 |
+| `--orientation` | `auto` | A4 PDF 页面方向（仅配合 `--pdf` 生效）：`auto`（匹配图片宽高比）、`landscape`（横版）或 `portrait`（竖版）。 |
 | `--no-deskew` | `False` | 跳过水平行基准倾斜自动校正。 |
-| `--no-pdf` | `False` | 仅输出 PNG 图片，不生成 PDF。 |
+| `--pdf` | `False` | 在 PNG 之外再输出一份 300 DPI A4 PDF。 |
 
 ## 核心算法流程
 
@@ -68,7 +73,7 @@ python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard --or
 3. **自适应大津法（Otsu）阈值化**：纯 NumPy 实现全局自动最优阈值分割，辅以灵敏度偏移微调。
 4. **形态学开运算**：$3\times 3$ 腐蚀-膨胀滤波消除粉笔粉尘飞溅斑点和微弱反光噪点。
 5. **投影倾斜校正**：通过行投影方差自动检测倾斜角度并校正为水平。
-6. **300 DPI 规范 A4 导出**：自适应纸张方向居中排版，保留匀称边距。
+6. **300 DPI 打印图导出**：纯白底黑字输出，并写入 300 DPI 分辨率元数据，打印时按整页 A4 尺寸呈现。
 
 ## 智能体系统指令
 

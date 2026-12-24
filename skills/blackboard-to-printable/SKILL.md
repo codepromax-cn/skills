@@ -1,6 +1,6 @@
 ---
 name: blackboard-to-printable
-description: "Turn classroom blackboard, greenboard, or whiteboard photos into clean, black-on-white printable PNG and A4 PDF files. Preserves original handwriting, diagrams, and layout without OCR errors or hallucinations. Applies Gaussian flat-field illumination correction, adaptive Otsu thresholding, speckle noise reduction, and projection-based deskew."
+description: "Turn classroom blackboard, greenboard, or whiteboard photos into clean, black-on-white printable PNG images at 300 DPI. Preserves original handwriting, diagrams, and layout without OCR errors or hallucinations. Applies Gaussian flat-field illumination correction, adaptive Otsu thresholding, speckle noise reduction, and projection-based deskew."
 license: MIT
 category: document-processing
 tags:
@@ -21,7 +21,7 @@ Convert photos of classroom blackboards, greenboards, or whiteboards into high-c
 - **Chalkboard & whiteboard notes**: Converting lecture board photos, classroom discussions, or conference whiteboards into clean handouts.
 - **Ink-saving printing**: Removing dark blackboard backgrounds, uneven room lighting, shadows, and dirty eraser smudges so notes print clearly without draining ink.
 - **Diagrams & complex notation**: Preserving custom math symbols, chemical structures, circuit diagrams, geometric sketches, and spatial layouts that OCR fails to parse.
-- **Batch study material prep**: Converting lecture photo sets into structured, standardized 300 DPI A4 PDFs for digital reading or printing.
+- **Batch study material prep**: Converting lecture photo sets into a uniform set of high-contrast 300 DPI PNG handouts that print consistently.
 
 ## When not to use
 
@@ -40,7 +40,7 @@ Convert photos of classroom blackboards, greenboards, or whiteboards into high-c
 4. **Adaptive Otsu Thresholding**: Calculates global separation threshold using Otsu's method and applies a configurable offset (default `+15`) to suppress faint ghosting and chalk haze.
 5. **Morphological Noise Cleaning**: Applies morphological opening ($3\times 3$ erode then dilate) to strip isolated dust particles, chalk powder specks, and minor reflections while retaining fine stroke connections.
 6. **Projection Skew Correction**: Evaluates row-sum projection profile variance across small rotation angles ($[-5.0^\circ, +5.0^\circ]$ at $0.2^\circ$ steps) to detect horizontal text baseline alignment and rotate the image straight.
-7. **Print-Ready A4 PDF & PNG**: Inverts the binary mask to generate crisp black strokes on a clean white page, saving both a PNG image and a 300 DPI A4 PDF with balanced margins (auto-selecting landscape or portrait based on aspect ratio).
+7. **Print-Ready PNG**: Inverts the binary mask to generate crisp black strokes on a clean white page, and writes the image with 300 DPI metadata so print applications lay it out at full A4 size instead of scaling it up from a thumbnail. A 300 DPI A4 PDF is available on request with `--pdf`.
 
 ## Quick start
 
@@ -58,15 +58,22 @@ pip install -r requirements.txt
 Run the bundled conversion script [blackboard_to_printable.py](scripts/blackboard_to_printable.py):
 
 ```sh
-# Basic usage (auto-detects board type, generates PNG and A4 PDF)
+# Basic usage (auto-detects board type, generates a 300 DPI printable PNG)
 python3 scripts/blackboard_to_printable.py lecture_photo.jpg --out-dir ./output
 
 # Custom output base name and threshold tuning for faint chalk
 python3 scripts/blackboard_to_printable.py photo.jpg --name math_lecture_01 --thresh-offset 5
 
-# Force whiteboard mode and portrait A4 layout
-python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard --orientation portrait
+# Force whiteboard mode
+python3 scripts/blackboard_to_printable.py whiteboard.png --mode whiteboard
+
+# Additionally export a 300 DPI A4 PDF next to the PNG
+python3 scripts/blackboard_to_printable.py photo.jpg --pdf --orientation portrait
 ```
+
+### Printing
+
+The PNG carries 300 DPI metadata, so any print dialog (macOS Preview, Windows Photos, phone print apps) lays it out on a full A4 page at native resolution. Print in **black-and-white / grayscale** for the lowest ink use—the background is already pure white, so no dark board area is being fed to the printer.
 
 ### Python API
 
@@ -76,11 +83,9 @@ from scripts.blackboard_to_printable import convert
 result = convert(
     input_path="blackboard.jpg",
     out_png="output/lecture-printable.png",
-    out_pdf="output/lecture-printable.pdf",
     thresh_offset=15,
     deskew=True,
     mode="auto",         # "auto", "blackboard", or "whiteboard"
-    orientation="auto",  # "auto", "landscape", or "portrait"
 )
 
 print(f"Processed as {result['mode']}, deskewed by {result['angle']}°")
@@ -95,10 +100,10 @@ print(f"Processed as {result['mode']}, deskewed by {result['angle']}°")
 | `--name` | `None` | Custom base filename (defaults to input file stem). |
 | `--mode` | `auto` | Board classification: `auto` (auto-detect by luminance), `blackboard`, or `whiteboard`. |
 | `--thresh-offset` | `15` | Otsu threshold offset. Lower (e.g. `5`) for faint strokes; raise (e.g. `25`–`35`) to suppress heavy haze/reflections. |
-| `--orientation` | `auto` | PDF page orientation: `auto` (matches image aspect ratio), `landscape`, or `portrait`. |
+| `--orientation` | `auto` | A4 PDF page orientation (only used with `--pdf`): `auto` (matches image aspect ratio), `landscape`, or `portrait`. |
 | `--max-side` | `2500` | Maximum pixel dimension for downscaling before processing. |
 | `--no-deskew` | `False` | Disable automatic projection deskewing. |
-| `--no-pdf` | `False` | Omit A4 PDF generation and output only the PNG. |
+| `--pdf` | `False` | Additionally write a 300 DPI A4 PDF next to the PNG. |
 
 ## Tuning guide
 
